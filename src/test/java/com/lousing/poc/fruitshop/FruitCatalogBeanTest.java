@@ -18,4 +18,9 @@ class FruitCatalogBeanTest {
 	void providesTheApplePrice() {
 		assertEquals(new BigDecimal("2.50"), fruitCatalog.pricePerKilogram("apple"));
 	}
+
+	@Test
+	void providesTheBananaPrice() {
+		assertEquals(new BigDecimal("1.20"), fruitCatalog.pricePerKilogram("banana"));
+	}
 }

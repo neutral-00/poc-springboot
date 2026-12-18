@@ -1,33 +1,21 @@
-# 1.2.1 Define Spring Beans using Java code - Starter
+# 1.2.1 Define Spring Beans using Java code - Finished
 
-This exercise follows the Spring Certified Professional objective **1.2.1: Define Spring Beans using Java code**.
+This solution practices the Spring Certified Professional objective **1.2.1: Define Spring Beans using Java code** with the fruit-shop catalog.
 
-## Fruit-shop task
+## What makes the catalog a Spring bean?
 
-The shop needs a catalog that knows each fruit's price per kilogram. The `FruitCatalog` class and a test are provided, but Spring does not manage the catalog yet.
+`FruitShopConfiguration` is annotated with `@Configuration`, so Spring Boot discovers it through component scanning. Its `fruitCatalog()` method is annotated with `@Bean`; Spring calls it and registers the returned `FruitCatalog` in the application context. The method name, `fruitCatalog`, is the default bean name.
 
-## Just enough theory
+The configuration is in a subpackage of the application class, so it is found automatically without `@Import`.
 
-- A Spring bean is an object created and managed by Spring.
-- `@Configuration` marks a Java configuration class. A method marked `@Bean` returns an object for Spring to manage.
-- By default, the `@Bean` method name is the bean name.
+See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java) and [FruitCatalog.java](./src/main/java/com/lousing/poc/fruitshop/FruitCatalog.java).
 
-## Your task
+## Verify it
 
-1. Create `FruitShopConfiguration` in `com.lousing.poc.fruitshop`.
-2. Mark it with `@Configuration`.
-3. Add a `@Bean` method named `fruitCatalog` that returns a `FruitCatalog`.
-4. Configure at least these prices: apple `2.50` and banana `1.20`.
-5. Run the test and confirm it passes.
-
-The configuration package is under the application's root package, so Spring Boot's component scan will find it; no `@Import` is needed.
-
-## Check your work
+`FruitCatalogBeanTest` loads the Spring application context, injects the catalog bean, and checks the configured apple and banana prices.
 
 ```bash
 ./mvnw test
 ```
 
-The provided `FruitCatalogBeanTest` intentionally fails at first because no `FruitCatalog` bean exists. It should pass after you add the Java configuration.
-
-The completed example is on `1.2.1-define-beans-using-java-code`.
+For the hands-on exercise, start from `1.2.1-define-beans-using-java-code-start` and add the configuration yourself.
