@@ -19,3 +19,5 @@ See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/Frui
 ```
 
 For the hands-on exercise, start from `1.2.1-define-beans-using-java-code-start` and add the configuration yourself.
+
+Review the concepts with the [quiz](./quiz.md).
