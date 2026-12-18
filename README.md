@@ -14,6 +14,16 @@ As of December 18, 2026, Broadcom's exam listing identifies the certification as
 
 The official exam page still links the guide below, which was last updated January 26, 2024. Its objectives match the syllabus in this README, but its reference versions are Spring Framework 5.3, Spring Boot 2.5, and Spring Data 2021.0. I did not find a newer official exam guide. Check Broadcom's exam page before booking in case the exam or syllabus has since changed.
 
+### Project version alignment
+
+The exam guide does not specify a Java version. This project targets Java 17, which is supported by Spring Boot 2.5.15. The Spring Boot parent manages Spring Framework 5.3.27 and Spring Data 2021.0.12, matching the version families referenced by the guide. Keep the base project minimal; add feature-specific dependencies in the branches that practice those topics.
+
+These legacy versions are selected for exam practice, not production deployments.
+
+### Run locally
+
+Use JDK 17, then run the application with `./mvnw spring-boot:run` or its tests with `./mvnw test`. The bare project has no controller yet, so requesting `/` returns 404 even when the server is running.
+
 ### Official exam and purchase links
 
 - [Broadcom exam details and registration](https://www.broadcom.com/support/education/software/certification/exams/spring-pro-develop-exam)
