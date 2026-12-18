@@ -20,6 +20,16 @@ See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/Frui
 ./mvnw test
 ```
 
+### 🌐 View test results in a browser
+
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
 🧑‍💻 For the hands-on exercise, start from `1.2.1-define-beans-using-java-code-start` and add the configuration yourself.
 
 🧠 Review the concepts with the [quiz](./quiz.md).
