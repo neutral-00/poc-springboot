@@ -1,6 +1,6 @@
-# Quiz: Defining Spring Beans with Java Code
+# 🧠 Quiz: Defining Spring Beans with Java Code
 
-## Questions
+## ❓ Questions
 
 1. In Spring, what makes an object a bean?
    - A. It is created with the `new` keyword.
@@ -8,7 +8,7 @@
    - C. It has a class name ending in `Bean`.
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **B** — A bean is an object managed by the Spring application context.
 
@@ -20,7 +20,7 @@
    - C. It makes every method in the class an endpoint.
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **A** — `@Configuration` marks a class that declares bean definitions and other configuration.
 
@@ -32,7 +32,7 @@
    - C. Adds the fruit prices to application properties.
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **A** — Spring calls the method and registers its returned object as a bean.
 
@@ -44,7 +44,7 @@
    - C. `fruitShopConfiguration`
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **B** — The `@Bean` method name is the default bean name.
 
@@ -56,7 +56,7 @@
    - C. The test class imports it directly.
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **A** — The configuration is under the package scanned from the application class.
 
@@ -68,7 +68,7 @@
    - C. `@Autowired` only works with interfaces.
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    **B** — A plain Java class is not automatically a Spring bean; the starter intentionally has no bean definition for it.
 
@@ -77,7 +77,7 @@
 7. If the `@Bean` method is renamed to `catalog`, what is its default bean name? Would injection by type still work?
 
    <details>
-   <summary>Answer</summary>
+   <summary>💡 Answer</summary>
 
    The default name becomes **`catalog`**. Injection by type still works because the bean's type remains `FruitCatalog` and there is only one matching bean.
 
