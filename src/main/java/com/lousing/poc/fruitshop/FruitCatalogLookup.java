@@ -13,10 +13,10 @@ public class FruitCatalogLookup {
 	}
 
 	public FruitCatalog findByType() {
-		throw new UnsupportedOperationException("Complete the type-based lookup");
+		return applicationContext.getBean(FruitCatalog.class);
 	}
 
 	public FruitCatalog findByName() {
-		throw new UnsupportedOperationException("Complete the name-based lookup");
+		return applicationContext.getBean("fruitCatalog", FruitCatalog.class);
 	}
 }

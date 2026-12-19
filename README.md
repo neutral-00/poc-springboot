@@ -1,37 +1,40 @@
-# 🍎 1.2.2 Access Beans in the Application Context - Starter
+# 🍎 1.2.2 Access Beans in the Application Context - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.2.2: Access Beans in the Application Context**.
+This solution practices the Spring Certified Professional objective **1.2.2: Access Beans in the Application Context**.
 
-## 🛒 Fruit-shop task
+## ⚙️ Looking up the fruit catalog
 
-The fruit shop has a `FruitCatalog` bean with apple and banana prices. Complete `FruitCatalogLookup` so it can retrieve that bean from the Spring application context in two ways:
+`FruitShopConfiguration` registers the catalog as a Spring bean. Spring uses the `@Bean` method name, `fruitCatalog`, as its default bean name.
 
-- By type with `getBean(FruitCatalog.class)`.
-- By bean name and type with `getBean("fruitCatalog", FruitCatalog.class)`.
+`FruitCatalogLookup` demonstrates two ways to retrieve the registered bean:
 
-The catalog definition is setup for this exercise. The focus is looking up an existing bean, not defining one.
+- `applicationContext.getBean(FruitCatalog.class)` looks it up by type. This works when exactly one bean of that type exists.
+- `applicationContext.getBean("fruitCatalog", FruitCatalog.class)` selects it by name and checks the expected type.
 
-## 📚 Just enough theory
+A type lookup throws an exception if there is no matching bean or if multiple beans match. A name-and-type lookup is useful when selecting a specific bean.
 
-- `ApplicationContext` is Spring's container for application beans.
-- A type lookup is concise when exactly one bean of that type exists. No match or multiple matches cause an exception.
-- A name-and-type lookup identifies a specific bean and checks its type.
-- This exercise uses explicit lookup to practice the API. For a fixed dependency in ordinary application code, prefer constructor injection.
+This lesson uses explicit lookup to practice the `ApplicationContext` API. For a fixed dependency in ordinary application code, prefer constructor injection.
 
-## 🛠️ Your task
+See [FruitCatalogLookup.java](./src/main/java/com/lousing/poc/fruitshop/FruitCatalogLookup.java), [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), and [FruitCatalogLookupTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitCatalogLookupTest.java).
 
-1. Implement `findByType()` using a type-based lookup.
-2. Implement `findByName()` using the bean name and type.
-3. Run the tests and confirm both lookups return the expected fruit prices.
-
-## ✅ Check your work
+## ✅ Verify it
 
 ```bash
 ./mvnw test
 ```
 
-The tests intentionally fail at first because both lookup methods throw `UnsupportedOperationException`. Replace those placeholders with the appropriate `ApplicationContext` lookups.
+### 🌐 View test results in a browser
 
-🏁 The completed example is on `1.2.2-access-beans-in-application-context`.
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧑‍💻 For the hands-on exercise, start from `1.2.2-access-beans-in-application-context-start`.
+
+🧠 Review the concepts with the [quiz](./quiz.md).
