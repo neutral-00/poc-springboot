@@ -1,33 +1,35 @@
-# 🍎 1.2.4 Handle Dependencies between Beans - Starter
+# 🍎 1.2.4 Handle Dependencies between Beans - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.2.4: Handle Dependencies between Beans**.
+This solution practices the Spring Certified Professional objective **1.2.4: Handle Dependencies between Beans**.
 
-## 🛒 Fruit-shop task
+## ⚙️ Injecting the catalog into the order service
 
-The shop's `FruitOrderService` needs the `FruitCatalog` to calculate order totals. The service constructor already requires a catalog, and the catalog is registered as a bean.
+`FruitOrderService` requires a `FruitCatalog` to calculate an order's total. The `fruitOrderService` method in `FruitShopConfiguration` declares `FruitCatalog` as a parameter. When Spring calls this `@Bean` method, it resolves the parameter from the application context and passes the bean into the service constructor.
 
-Complete the `fruitOrderService` bean method in `FruitShopConfiguration` so Spring supplies the catalog bean to the service.
+This is dependency injection: the service declares what it needs, while Spring supplies the dependency. The configuration does not manually call `new FruitCatalog(...)` for the service or retrieve it with `ApplicationContext.getBean()`.
 
-## 📚 Just enough theory
+See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), [FruitOrderService.java](./src/main/java/com/lousing/poc/fruitshop/FruitOrderService.java), and [FruitOrderServiceTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitOrderServiceTest.java).
 
-- Beans can depend on other beans.
-- A `@Bean` factory method can declare dependencies as method parameters. Spring resolves each parameter from the application context when it calls the method.
-- This keeps the dependency explicit and avoids manually retrieving it with `ApplicationContext.getBean()`.
-
-## 🛠️ Your task
-
-1. Add a `FruitCatalog` parameter to the `fruitOrderService` method.
-2. Pass that parameter to the `FruitOrderService` constructor and return the new service.
-3. Run the test and confirm the service calculates the expected order total.
-
-## ✅ Check your work
+## ✅ Verify it
 
 ```bash
 ./mvnw test
 ```
 
-The focused test intentionally fails at first because the `fruitOrderService` bean method is unfinished and throws `UnsupportedOperationException`.
+The test loads the application context and verifies the order service uses the catalog bean to calculate the total for three kilograms of apples.
 
-🏁 The completed example is on `1.2.4-handle-dependencies-between-beans`.
+### 🌐 View test results in a browser
+
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧑‍💻 For the hands-on exercise, start from `1.2.4-handle-dependencies-between-beans-start`.
+
+🧠 Review the concepts with the [quiz](./quiz.md).

@@ -17,7 +17,7 @@ public class FruitShopConfiguration {
 	}
 
 	@Bean
-	public FruitOrderService fruitOrderService() {
-		throw new UnsupportedOperationException("Complete the bean dependency");
+	public FruitOrderService fruitOrderService(FruitCatalog fruitCatalog) {
+		return new FruitOrderService(fruitCatalog);
 	}
 }
