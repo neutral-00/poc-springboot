@@ -1,38 +1,39 @@
-# 🍎 1.2.3 Handle multiple Configuration files - Starter
+# 🍎 1.2.3 Handle multiple Configuration files - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.2.3: Handle multiple Configuration files**.
+This solution practices the Spring Certified Professional objective **1.2.3: Handle multiple Configuration files**.
 
-## 🛒 Fruit-shop task
+## ⚙️ Composing fruit-shop configuration
 
-The shop keeps fruit prices and stock in separate configuration files:
+The shop separates bean definitions by concern:
 
-- `FruitCatalogConfiguration` defines the catalog and its prices.
-- `FruitInventoryConfiguration` defines the quantities in stock.
+- `FruitCatalogConfiguration` defines fruit prices.
+- `FruitInventoryConfiguration` defines available quantities.
+- `FruitShopConfiguration` composes both using `@Import`.
 
-Complete `FruitShopConfiguration` so both sets of beans are loaded into the application context.
+The catalog and inventory configuration classes are outside the `com.lousing.poc` package scanned by `@SpringBootApplication`, so they are not discovered automatically. Importing them makes their beans part of the application context. `@Import` accepts one or more configuration classes.
 
-## 📚 Just enough theory
+See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), [FruitCatalogConfiguration.java](./src/main/java/com/lousing/fruitshop/catalog/FruitCatalogConfiguration.java), and [FruitInventoryConfiguration.java](./src/main/java/com/lousing/fruitshop/inventory/FruitInventoryConfiguration.java).
 
-- `@Configuration` classes organize related bean definitions.
-- `@Import` composes configuration by including one or more configuration classes.
-- Spring Boot scans the package of the application class and its subpackages. These two supplied configuration classes are outside `com.lousing.poc`, so component scanning will not find them.
-
-## 🛠️ Your task
-
-1. Add `@Import` to `FruitShopConfiguration`.
-2. Import both `FruitCatalogConfiguration` and `FruitInventoryConfiguration`.
-3. Run the tests and confirm both configurations contribute their beans.
-
-The root `FruitShopConfiguration` is already discovered by component scanning. The exercise is to import the two external configurations, not to move or recreate them.
-
-## ✅ Check your work
+## ✅ Verify it
 
 ```bash
 ./mvnw test
 ```
 
-The tests intentionally fail at first with missing-bean errors because neither external configuration has been imported.
+The tests retrieve both beans from the application context and verify the configured fruit prices and stock.
 
-🏁 The completed example is on `1.2.3-handle-multiple-configuration-files`.
+### 🌐 View test results in a browser
+
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧑‍💻 For the hands-on exercise, start from `1.2.3-handle-multiple-configuration-files-start`.
+
+🧠 Review the concepts with the [quiz](./quiz.md).
