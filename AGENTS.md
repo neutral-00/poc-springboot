@@ -29,6 +29,7 @@ This repository is a practical study aid for the Spring Certified Professional e
 - Complete the starter exercise and keep the tests passing.
 - Update the README to explain the relevant implementation and how to verify it.
 - Include a `quiz.md` with questions about the objective. Put each answer in a collapsible block directly after its question.
+- Vary the correct answer positions in multiple-choice questions; avoid predictable answer patterns.
 - Document how to view test results in a browser when useful. On Linux, this project generates the report at `target/reports/surefire.html` with:
 
   ```bash
