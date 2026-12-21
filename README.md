@@ -1,12 +1,12 @@
-# 🍎 1.4.2 Discuss Best Practices for Configuration choices - Starter
+# 🍎 1.4.2 Discuss Best Practices for Configuration choices - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.4.2: Discuss Best Practices for Configuration choices**.
+This solution practices the Spring Certified Professional objective **1.4.2: Discuss Best Practices for Configuration choices**.
 
 ## 🛒 Fruit-shop task
 
-The shop is integrating a vendor-provided fruit-label printer. The service is already configured, but Spring has no bean definition for the printer library class. Since the shop does not own that class, register it through Java configuration rather than modifying the library.
+The shop integrates a vendor-provided fruit-label printer. Since the shop does not own the printer class, it registers the library object through Java configuration rather than modifying the library.
 
 ## 📚 Just enough theory
 
@@ -15,12 +15,13 @@ The shop is integrating a vendor-provided fruit-label printer. The service is al
 - For application-owned components, stereotype annotations and component scanning can reduce explicit bean declarations; that is covered in a later objective.
 - Keep configuration explicit and avoid mixing configuration styles without a clear reason.
 
-## 🛠️ Your task
+## ⚙️ How it works
 
-1. Run the tests and notice that Spring cannot create `FruitLabelService` because no `FruitLabelPrinter` bean exists.
-2. Add a `@Bean` method for `FruitLabelPrinter` in `FruitShopConfiguration`.
-3. Leave the vendor printer class unchanged.
-4. Run the tests again and confirm that the service creates the label `Fresh Apple`.
+`FruitShopConfiguration` declares a `FruitLabelPrinter` bean with `@Bean`, then supplies it to the `FruitLabelService` factory method. This keeps Spring-specific wiring outside the vendor class and makes the integration explicit and easy to test.
+
+Use component scanning and stereotype annotations for application-owned components when that reduces unnecessary bean declarations; see the later stereotype-annotations objective. Keep configuration focused, and avoid mixing XML and Java/annotation configuration without a specific migration or integration need.
+
+See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), [FruitLabelService.java](./src/main/java/com/lousing/poc/fruitshop/FruitLabelService.java), and [FruitLabelPrinter.java](./src/main/java/com/lousing/poc/vendor/FruitLabelPrinter.java).
 
 ## ✅ Check your work
 
@@ -28,6 +29,18 @@ The shop is integrating a vendor-provided fruit-label printer. The service is al
 ./mvnw test
 ```
 
-The Spring context tests intentionally fail at startup because `FruitShopConfiguration` declares a service that requires the vendor printer, but does not yet register the printer as a bean. Adding the missing `@Bean` declaration resolves that dependency.
+The test verifies that the configured service can use the vendor printer to create the label `Fresh Apple`.
+
+### 🌐 View test results in a browser
+
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧠 Review the concepts with the [quiz](./quiz.md).
 
 🏁 The completed example is on `1.4.2-discuss-best-practices-for-configuration-choices`.
