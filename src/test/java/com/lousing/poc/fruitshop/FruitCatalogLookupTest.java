@@ -18,14 +18,12 @@ class FruitCatalogLookupTest {
 	@Test
 	@DisplayName("🔎 retrieves the catalog by type")
 	void retrievesCatalogByType() {
-		assertEquals(new BigDecimal("2.50"),
-				fruitCatalogLookup.findByType().pricePerKilogram("apple"));
+		assertEquals(new BigDecimal("2.50"), fruitCatalogLookup.findByType().pricePerKilogram("apple"));
 	}
 
 	@Test
 	@DisplayName("🏷️ retrieves the catalog by name")
 	void retrievesCatalogByName() {
-		assertEquals(new BigDecimal("1.20"),
-				fruitCatalogLookup.findByName().pricePerKilogram("banana"));
+		assertEquals(new BigDecimal("1.20"), fruitCatalogLookup.findByName().pricePerKilogram("banana"));
 	}
 }
