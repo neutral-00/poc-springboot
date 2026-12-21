@@ -12,8 +12,6 @@ public class FruitInventoryConfiguration {
 
 	@Bean
 	public FruitInventory fruitInventory() {
-		return new FruitInventory(Map.of(
-				"apple", 12,
-				"banana", 8));
+		return new FruitInventory(Map.of("apple", 12, "banana", 8));
 	}
 }
