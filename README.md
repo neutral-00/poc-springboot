@@ -1,12 +1,12 @@
-# 🍎 1.3.3 Use the Spring Expression Language (SpEL) - Starter
+# 🍎 1.3.3 Use the Spring Expression Language (SpEL) - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.3.3: Use the Spring Expression Language (SpEL)**.
+This solution practices the Spring Certified Professional objective **1.3.3: Use the Spring Expression Language (SpEL)**.
 
 ## 🛒 Fruit-shop task
 
-The shop's apple price is held in its price catalog, but the checkout order currently hardcodes the unit price. Use SpEL to read the apple price from the catalog bean when creating the order.
+The shop's apple price is held in its price catalog, and checkout uses SpEL to read the apple price from the catalog bean when creating an order.
 
 ## 📚 Just enough theory
 
@@ -14,12 +14,11 @@ The shop's apple price is held in its price catalog, but the checkout order curr
 - In Spring configuration, `@Value("#{...}")` can evaluate SpEL expressions.
 - An expression can reference a bean, read its properties, and access a map entry, for example `#{fruitPriceCatalog.prices['apple']}`.
 
-## 🛠️ Your task
+## ⚙️ How it works
 
-1. Run the tests and notice that the order ignores the test's overridden apple price.
-2. Update the `fruitOrder` bean method in `FruitShopConfiguration` to receive the apple price from the `fruitPriceCatalog` bean using SpEL.
-3. Use the expression result to create the `FruitOrder` instead of hardcoding the price.
-4. Run the tests again and confirm that three apples at `2.00` each cost `6.00`.
+`FruitShopConfiguration` creates a catalog bean whose apple price comes from configuration. The `fruitOrder` bean uses `@Value("#{fruitPriceCatalog.prices['apple']}")` to resolve that bean's `prices` property and retrieve the `apple` map entry. This lets checkout use the current catalog price rather than a hardcoded value.
+
+The test overrides the apple price to `2.00` and verifies that three apples cost `6.00`. See [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), [FruitPriceCatalog.java](./src/main/java/com/lousing/poc/fruitshop/FruitPriceCatalog.java), and [FruitOrderTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitOrderTest.java).
 
 ## ✅ Check your work
 
@@ -27,6 +26,14 @@ The shop's apple price is held in its price catalog, but the checkout order curr
 ./mvnw test
 ```
 
-The focused test intentionally fails at first: the configuration uses the default price of `1.50`, ignoring the test's `2.00` override.
+### 🌐 View test results in a browser
 
-🏁 The completed example is on `1.3.3-use-the-spring-expression-language-spel`.
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧠 Review the concepts with the [quiz](./quiz.md).

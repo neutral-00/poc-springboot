@@ -16,7 +16,7 @@ public class FruitShopConfiguration {
 	}
 
 	@Bean
-	public FruitOrder fruitOrder() {
-		return new FruitOrder(new BigDecimal("1.50"));
+	public FruitOrder fruitOrder(@Value("#{fruitPriceCatalog.prices['apple']}") BigDecimal appleUnitPrice) {
+		return new FruitOrder(appleUnitPrice);
 	}
 }
