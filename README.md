@@ -1,35 +1,35 @@
-# 🍎 1.3.1 Use External Properties to control Configuration - Starter
+# 🍎 1.3.1 Use External Properties to control Configuration - Finished
 
 ## 🎯 Learning objective
 
-Practice the Spring Certified Professional objective **1.3.1: Use External Properties to control Configuration**.
+This solution practices the Spring Certified Professional objective **1.3.1: Use External Properties to control Configuration**.
 
-## 🛒 Fruit-shop task
+## ⚙️ Configure the fruit-shop discount externally
 
-The shop wants to change its bulk discount without changing Java code. The discount percentage is in `application.properties`, but `FruitShopConfiguration` currently hardcodes the value when creating `FruitDiscountPolicy`.
+The default bulk discount is set by `fruitshop.bulk-discount-percent` in `application.properties`. `FruitShopConfiguration` injects this value into the `FruitDiscountPolicy` bean method using `@Value`, so the discount is not hardcoded in Java.
 
-Update the bean configuration to use the property instead.
+Spring Boot externalized configuration allows values to be supplied from different sources. The test overrides the property with `@SpringBootTest(properties = ...)` to prove that the configured value controls the bean's behavior.
 
-## 📚 Just enough theory
+See [application.properties](./src/main/resources/application.properties), [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), and [FruitDiscountPolicyTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitDiscountPolicyTest.java).
 
-- Externalized configuration keeps environment-specific values out of application code.
-- Spring Boot loads `application.properties` and makes its values available to the application context.
-- `@Value("${property.name}")` injects a configured property into a bean factory method parameter.
-- Test properties can override the default value, letting us verify that configuration controls behavior.
-
-## 🛠️ Your task
-
-1. In `FruitShopConfiguration`, add a `BigDecimal` parameter to the `fruitDiscountPolicy` bean method.
-2. Annotate the parameter with `@Value("${fruitshop.bulk-discount-percent}")`.
-3. Use the injected value to create `FruitDiscountPolicy` instead of hardcoding `10`.
-4. Run the test and confirm the test's 15% override produces a discounted total of `85.00`.
-
-## ✅ Check your work
+## ✅ Verify it
 
 ```bash
 ./mvnw test
 ```
 
-The focused test intentionally fails at first: the configuration has the default 10% hardcoded, so it ignores the test's 15% property override.
+The test sets a 15% override and verifies that a `100.00` subtotal is discounted to `85.00`.
 
-🏁 The completed example is on `1.3.1-use-external-properties-to-control-configuration`.
+### 🌐 View test results in a browser
+
+On Linux, run the tests, generate the HTML report, and open it in your default browser:
+
+```bash
+./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
+```
+
+The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
+
+🧑‍💻 For the hands-on exercise, start from `1.3.1-use-external-properties-to-control-configuration-start`.
+
+🧠 Review the concepts with the [quiz](./quiz.md).
