@@ -11,7 +11,7 @@ public class FruitShopConfiguration {
 
 	@Bean
 	public FruitDiscountPolicy fruitDiscountPolicy(
-			@Value("${fruitshop.bulk-discount-percent}") BigDecimal discountPercentage) {
+	        @Value("${fruitshop.bulk-discount-percent}") BigDecimal discountPercentage) {
 		return new FruitDiscountPolicy(discountPercentage);
 	}
 }

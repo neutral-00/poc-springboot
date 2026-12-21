@@ -13,7 +13,6 @@ public class FruitDiscountPolicy {
 
 	public BigDecimal discountedPrice(BigDecimal subtotal) {
 		BigDecimal discountRate = discountPercentage.movePointLeft(2);
-		return subtotal.multiply(BigDecimal.ONE.subtract(discountRate))
-				.setScale(2, RoundingMode.HALF_UP);
+		return subtotal.multiply(BigDecimal.ONE.subtract(discountRate)).setScale(2, RoundingMode.HALF_UP);
 	}
 }
