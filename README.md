@@ -24,6 +24,12 @@ These legacy versions are selected for exam practice, not production deployments
 
 Use JDK 17, then run the application with `./mvnw spring-boot:run` or its tests with `./mvnw test`. The bare project has no controller yet, so requesting `/` returns 404 even when the server is running.
 
+### Java formatting
+
+The project uses the Eclipse JDT profile in `eclipse-formatter.xml` for consistent Java formatting. VS Code's Java extension can use this file through `java.format.settings.url` and `java.format.settings.profile` (`Fruit Shop`); enable Java format-on-save in editor settings. In IntelliJ IDEA, install the Eclipse Code Formatter plugin and select this profile.
+
+Run `./mvnw spotless:apply` to format Java sources, or `./mvnw spotless:check` to check them. The check is also run by `./mvnw verify`.
+
 ### Official exam and purchase links
 
 - [Broadcom exam details and registration](https://www.broadcom.com/support/education/software/certification/exams/spring-pro-develop-exam)
