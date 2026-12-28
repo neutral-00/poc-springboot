@@ -22,6 +22,11 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 		lifecycleEvents.add("postConstruct");
 	}
 
+	@PreDestroy
+	public void releaseInventory() {
+		lifecycleEvents.add("preDestroy");
+	}
+
 	@Override
 	public void afterPropertiesSet() {
 		lifecycleEvents.add("afterPropertiesSet");
@@ -29,11 +34,6 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 
 	public void initializeInventory() {
 		lifecycleEvents.add("customInit");
-	}
-
-	@PreDestroy
-	public void releaseInventory() {
-		lifecycleEvents.add("preDestroy");
 	}
 
 	@Override

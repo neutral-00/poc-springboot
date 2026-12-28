@@ -17,9 +17,9 @@ When the shop creates its inventory bean, Spring invokes several initialization 
 
 ## ⚙️ How it works
 
-`FruitInventory` records constructor, annotation, interface, and custom initialization/destruction callbacks. `FruitShopConfiguration` declares the custom callback methods through `@Bean(initMethod = ..., destroyMethod = ...)`. The tests create and close an `AnnotationConfigApplicationContext` to verify that initialization callbacks run in order and that destruction callbacks run when the context closes.
+Building on objective 1.4.3, `FruitInventory` already uses `@PostConstruct` and `@PreDestroy`. It also implements `InitializingBean` and `DisposableBean` to participate in the interface callbacks. `FruitShopConfiguration` declares custom callback methods through `@Bean(initMethod = ..., destroyMethod = ...)`.
 
-The callbacks are alternatives for specific lifecycle needs; avoid duplicating the same initialization or cleanup work across multiple hooks. The `javax.annotation-api` dependency is needed because this project uses Spring Framework 5.3.
+The tests create and close an `AnnotationConfigApplicationContext` to verify initialization and destruction ordering. This lesson compares the callback mechanisms and their sequence; avoid duplicating the same initialization or cleanup work across multiple hooks.
 
 See [FruitInventory.java](./src/main/java/com/lousing/poc/fruitshop/FruitInventory.java), [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), and [FruitInventoryLifecycleTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitInventoryLifecycleTest.java).
 
@@ -41,4 +41,4 @@ The report is generated at `target/reports/surefire.html`. If `xdg-open` is unav
 
 🧠 Review the concepts with the [quiz](./quiz.md).
 
-🏁 The completed example is on `1.5.1-explain-the-spring-bean-lifecycle`.
+🏁 The hands-on exercise starts from `1.5.1-explain-the-spring-bean-lifecycle-start`.
