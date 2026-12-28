@@ -17,6 +17,7 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 		lifecycleEvents.add("constructor");
 	}
 
+	@PostConstruct
 	public void loadInventory() {
 		lifecycleEvents.add("postConstruct");
 	}
@@ -30,6 +31,7 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 		lifecycleEvents.add("customInit");
 	}
 
+	@PreDestroy
 	public void releaseInventory() {
 		lifecycleEvents.add("preDestroy");
 	}
