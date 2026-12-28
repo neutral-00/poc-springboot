@@ -1,8 +1,5 @@
 package com.lousing.poc.fruitshop;
 
-import org.springframework.stereotype.Service;
-
-@Service
 public class FruitPriceService {
 
 	private final FruitPriceRepository fruitPriceRepository;

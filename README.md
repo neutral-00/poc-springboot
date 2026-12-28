@@ -1,12 +1,12 @@
-# 🍎 1.4.4 Explain and use “Stereotype” Annotations - Finished
+# 🍎 1.4.4 Explain and use “Stereotype” Annotations - Starter
 
 ## 🎯 Learning objective
 
-This solution practices the Spring Certified Professional objective **1.4.4: Explain and use “Stereotype” Annotations**.
+Practice the Spring Certified Professional objective **1.4.4: Explain and use “Stereotype” Annotations**.
 
 ## 🛒 Fruit-shop task
 
-The shop uses stereotypes to register its price repository, formatter, and business service for component scanning. The service coordinates the other beans to display a fruit's price.
+The shop has a price repository and a formatter, but Spring does not yet discover the business service that coordinates them. Mark the service with the appropriate stereotype so the shop can display a fruit's price.
 
 ## 📚 Just enough theory
 
@@ -14,13 +14,11 @@ The shop uses stereotypes to register its price repository, formatter, and busin
 - `@Component` is the general-purpose stereotype. `@Repository`, `@Service`, and `@Controller` express data-access, business, and web roles; these specialized annotations are themselves component stereotypes.
 - `@SpringBootApplication` enables component scanning from its package and its subpackages.
 
-## ⚙️ How it works
+## 🛠️ Your task
 
-`FruitPriceRepository` uses `@Repository` for the data-access role, `FruitPriceFormatter` uses the general `@Component`, and `FruitPriceService` uses `@Service` for business logic. Because these classes are under the application's base package, Spring Boot discovers them during component scanning. The service uses constructor injection for its required dependencies.
-
-`@Controller` is the stereotype for web presentation components. It is not needed for this focused non-web example.
-
-See [FruitPriceRepository.java](./src/main/java/com/lousing/poc/fruitshop/FruitPriceRepository.java), [FruitPriceFormatter.java](./src/main/java/com/lousing/poc/fruitshop/FruitPriceFormatter.java), and [FruitPriceService.java](./src/main/java/com/lousing/poc/fruitshop/FruitPriceService.java).
+1. Run the tests and notice that Spring cannot inject `FruitPriceService`.
+2. Add the `@Service` stereotype to `FruitPriceService`.
+3. Run the tests again and confirm that the service displays `Apple: 2.00`.
 
 ## ✅ Check your work
 
@@ -28,18 +26,6 @@ See [FruitPriceRepository.java](./src/main/java/com/lousing/poc/fruitshop/FruitP
 ./mvnw test
 ```
 
-The test verifies that the scanned service combines the repository's price with the formatter's output.
-
-### 🌐 View test results in a browser
-
-On Linux, run the tests, generate the HTML report, and open it in your default browser:
-
-```bash
-./mvnw test surefire-report:report && xdg-open target/reports/surefire.html
-```
-
-The report is generated at `target/reports/surefire.html`. If `xdg-open` is unavailable, open that HTML file in a browser manually.
-
-🧠 Review the concepts with the [quiz](./quiz.md).
+The focused test intentionally fails because `FruitPriceService` is not yet a component-scanned bean. The repository and formatter are already registered through their stereotypes.
 
 🏁 The completed example is on `1.4.4-explain-and-use-stereotype-annotations`.
