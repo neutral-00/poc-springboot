@@ -6,10 +6,7 @@ import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
 
-import org.springframework.beans.factory.DisposableBean;
-import org.springframework.beans.factory.InitializingBean;
-
-public class FruitInventory implements InitializingBean, DisposableBean {
+public class FruitInventory {
 
 	private final List<String> lifecycleEvents = new ArrayList<>();
 
@@ -17,11 +14,16 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 		lifecycleEvents.add("constructor");
 	}
 
+	@PostConstruct
 	public void loadInventory() {
 		lifecycleEvents.add("postConstruct");
 	}
 
-	@Override
+	@PreDestroy
+	public void releaseInventory() {
+		lifecycleEvents.add("preDestroy");
+	}
+
 	public void afterPropertiesSet() {
 		lifecycleEvents.add("afterPropertiesSet");
 	}
@@ -30,11 +32,6 @@ public class FruitInventory implements InitializingBean, DisposableBean {
 		lifecycleEvents.add("customInit");
 	}
 
-	public void releaseInventory() {
-		lifecycleEvents.add("preDestroy");
-	}
-
-	@Override
 	public void destroy() {
 		lifecycleEvents.add("destroy");
 	}

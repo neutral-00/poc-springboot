@@ -17,10 +17,10 @@ When the shop creates its inventory bean, Spring invokes several initialization 
 
 ## 🛠️ Your task
 
-1. Run the tests and inspect the callback journal: the `@PostConstruct` and `@PreDestroy` entries are missing.
-2. Add `@PostConstruct` to `FruitInventory.loadInventory`.
-3. Add `@PreDestroy` to `FruitInventory.releaseInventory`.
-4. Run the tests again and verify the expected initialization and destruction order.
+1. Run the tests and inspect the callback journal: the `afterPropertiesSet` and `destroy` entries are missing.
+2. Implement `InitializingBean` and `DisposableBean` on `FruitInventory`.
+3. Mark `afterPropertiesSet` and `destroy` with `@Override`.
+4. Run the tests again and verify the complete initialization and destruction order. The `@PostConstruct` and `@PreDestroy` callbacks from the previous objective are already present.
 
 ## ✅ Check your work
 
@@ -28,6 +28,6 @@ When the shop creates its inventory bean, Spring invokes several initialization 
 ./mvnw test
 ```
 
-The focused tests intentionally fail because the annotation callbacks are not registered yet. The other lifecycle callbacks are already wired so you can compare their order.
+The focused tests intentionally fail because Spring does not recognize the interface callback methods until the bean implements `InitializingBean` and `DisposableBean`. The annotation and configured callbacks are already wired so you can compare their order.
 
 🏁 The completed example is on `1.5.1-explain-the-spring-bean-lifecycle`.
