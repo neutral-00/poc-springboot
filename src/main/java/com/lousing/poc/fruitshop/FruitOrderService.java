@@ -11,6 +11,7 @@ public class FruitOrderService {
 	}
 
 	public BigDecimal totalPrice(String fruitName, int quantityInKilograms) {
-		return fruitCatalog.pricePerKilogram(fruitName).multiply(BigDecimal.valueOf(quantityInKilograms));
+		return fruitCatalog.pricePerKilogram(fruitName)
+		        .multiply(BigDecimal.valueOf(quantityInKilograms));
 	}
 }
