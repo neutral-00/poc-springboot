@@ -18,6 +18,7 @@ class DefaultFruitDiscountPolicyTest {
 	@Test
 	@DisplayName("🏷️ uses the default bulk discount")
 	void appliesDefaultDiscount() {
-		assertEquals(new BigDecimal("90.00"), fruitDiscountPolicy.discountedPrice(new BigDecimal("100.00")));
+		assertEquals(new BigDecimal("90.00"),
+		        fruitDiscountPolicy.discountedPrice(new BigDecimal("100.00")));
 	}
 }

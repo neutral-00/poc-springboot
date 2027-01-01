@@ -20,6 +20,7 @@ class SummerFruitDiscountPolicyTest {
 	@Test
 	@DisplayName("☀️ uses the summer-profile bulk discount")
 	void appliesSummerDiscount() {
-		assertEquals(new BigDecimal("85.00"), fruitDiscountPolicy.discountedPrice(new BigDecimal("100.00")));
+		assertEquals(new BigDecimal("85.00"),
+		        fruitDiscountPolicy.discountedPrice(new BigDecimal("100.00")));
 	}
 }
