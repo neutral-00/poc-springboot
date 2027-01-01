@@ -21,6 +21,12 @@ Before creating the fruit offer bean, Spring adjusts its bulk discount to 15%. A
 
 `FruitOfferLifecycleRecorder` records the offer instance before and after initialization. The event list confirms that `BeanPostProcessor` callbacks surround `InitializingBean.afterPropertiesSet()`. Both processors are registered using static `@Bean` methods so Spring can discover them during container setup.
 
+### How Spring invokes the processors
+
+Spring first processes `FruitShopConfiguration` and registers bean definitions for its `@Bean` methods. During context refresh, it creates the registered `BeanFactoryPostProcessor` beans and invokes their `postProcessBeanFactory` methods before regular beans are instantiated. Spring invokes this callback because the processor bean is registered and implements `BeanFactoryPostProcessor`; the `static` factory method does not itself trigger the callback.
+
+The factory method is static so Spring can create this early processor without first instantiating `FruitShopConfiguration`. The configuration class is instantiated later when Spring needs its non-static `fruitOffer()` factory method. Spring similarly registers `BeanPostProcessor` beans before regular beans are created; those processors then run around each bean's initialization callbacks.
+
 See [FruitOfferDefinitionConfigurer.java](./src/main/java/com/lousing/poc/fruitshop/FruitOfferDefinitionConfigurer.java), [FruitOfferLifecycleRecorder.java](./src/main/java/com/lousing/poc/fruitshop/FruitOfferLifecycleRecorder.java), [FruitShopConfiguration.java](./src/main/java/com/lousing/poc/fruitshop/FruitShopConfiguration.java), and [FruitOfferPostProcessorTest.java](./src/test/java/com/lousing/poc/fruitshop/FruitOfferPostProcessorTest.java).
 
 ## ✅ Check your work
