@@ -6,7 +6,8 @@ import org.springframework.beans.factory.config.BeanPostProcessor;
 public class FruitOfferLifecycleRecorder implements BeanPostProcessor {
 
 	@Override
-	public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
+	public Object postProcessBeforeInitialization(Object bean, String beanName)
+	        throws BeansException {
 		if (bean instanceof FruitOffer fruitOffer) {
 			fruitOffer.recordProcessingEvent("beforeInitialization");
 		}
@@ -14,7 +15,8 @@ public class FruitOfferLifecycleRecorder implements BeanPostProcessor {
 	}
 
 	@Override
-	public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+	public Object postProcessAfterInitialization(Object bean, String beanName)
+	        throws BeansException {
 		if (bean instanceof FruitOffer fruitOffer) {
 			fruitOffer.recordProcessingEvent("afterInitialization");
 		}

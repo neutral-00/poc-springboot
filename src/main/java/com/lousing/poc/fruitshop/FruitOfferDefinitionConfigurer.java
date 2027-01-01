@@ -9,7 +9,9 @@ import org.springframework.beans.factory.config.ConfigurableListableBeanFactory;
 public class FruitOfferDefinitionConfigurer implements BeanFactoryPostProcessor {
 
 	@Override
-	public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) throws BeansException {
-		beanFactory.getBeanDefinition("fruitOffer").getPropertyValues().add("discountPercentage", new BigDecimal("15"));
+	public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory)
+	        throws BeansException {
+		beanFactory.getBeanDefinition("fruitOffer").getPropertyValues().add("discountPercentage",
+		        new BigDecimal("15"));
 	}
 }
