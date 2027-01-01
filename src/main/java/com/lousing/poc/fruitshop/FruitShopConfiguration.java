@@ -11,12 +11,14 @@ import org.springframework.context.annotation.Configuration;
 public class FruitShopConfiguration {
 
 	@Bean
-	public FruitPriceCatalog fruitPriceCatalog(@Value("${fruitshop.apple-price}") BigDecimal applePrice) {
+	public FruitPriceCatalog fruitPriceCatalog(
+	        @Value("${fruitshop.apple-price}") BigDecimal applePrice) {
 		return new FruitPriceCatalog(Map.of("apple", applePrice));
 	}
 
 	@Bean
-	public FruitOrder fruitOrder(@Value("#{fruitPriceCatalog.prices['apple']}") BigDecimal appleUnitPrice) {
+	public FruitOrder fruitOrder(
+	        @Value("#{fruitPriceCatalog.prices['apple']}") BigDecimal appleUnitPrice) {
 		return new FruitOrder(appleUnitPrice);
 	}
 }
