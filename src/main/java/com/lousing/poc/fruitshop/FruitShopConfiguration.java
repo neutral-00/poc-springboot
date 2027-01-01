@@ -11,7 +11,8 @@ public class FruitShopConfiguration {
 
 	@Bean
 	public FruitCatalog fruitCatalog() {
-		return new FruitCatalog(Map.of("apple", new BigDecimal("2.50"), "banana", new BigDecimal("1.20")));
+		return new FruitCatalog(
+		        Map.of("apple", new BigDecimal("2.50"), "banana", new BigDecimal("1.20")));
 	}
 
 	@Bean
