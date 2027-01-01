@@ -17,7 +17,8 @@ class FruitInventoryLifecycleTest {
 		        FruitShopConfiguration.class)) {
 			FruitInventory inventory = context.getBean(FruitInventory.class);
 
-			assertEquals(List.of("constructor", "postConstruct", "afterPropertiesSet", "customInit"),
+			assertEquals(
+			        List.of("constructor", "postConstruct", "afterPropertiesSet", "customInit"),
 			        inventory.getLifecycleEvents());
 		}
 	}
@@ -31,7 +32,7 @@ class FruitInventoryLifecycleTest {
 
 		context.close();
 
-		assertEquals(List.of("constructor", "postConstruct", "afterPropertiesSet", "customInit", "preDestroy",
-		        "destroy", "customDestroy"), inventory.getLifecycleEvents());
+		assertEquals(List.of("constructor", "postConstruct", "afterPropertiesSet", "customInit",
+		        "preDestroy", "destroy", "customDestroy"), inventory.getLifecycleEvents());
 	}
 }
