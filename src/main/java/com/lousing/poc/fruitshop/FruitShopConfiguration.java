@@ -11,7 +11,8 @@ import org.springframework.context.annotation.Configuration;
 public class FruitShopConfiguration {
 
 	@Bean
-	public FruitPriceCatalog fruitPriceCatalog(@Value("${fruitshop.apple-price}") BigDecimal applePrice) {
+	public FruitPriceCatalog fruitPriceCatalog(
+	        @Value("${fruitshop.apple-price}") BigDecimal applePrice) {
 		return new FruitPriceCatalog(Map.of("apple", applePrice));
 	}
 
