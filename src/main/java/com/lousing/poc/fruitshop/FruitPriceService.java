@@ -9,7 +9,8 @@ public class FruitPriceService {
 
 	private final FruitPriceFormatter fruitPriceFormatter;
 
-	public FruitPriceService(FruitPriceRepository fruitPriceRepository, FruitPriceFormatter fruitPriceFormatter) {
+	public FruitPriceService(FruitPriceRepository fruitPriceRepository,
+	        FruitPriceFormatter fruitPriceFormatter) {
 		this.fruitPriceRepository = fruitPriceRepository;
 		this.fruitPriceFormatter = fruitPriceFormatter;
 	}
